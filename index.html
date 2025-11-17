@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A10 Cookie Example</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        #cookieBox {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+            width: 300px;
+            border-radius: 8px;
+        }
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            background: #0077ff;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>A10 – Cookie Demo</h1>
+    <p>Click the button to set a cookie, then reload the page to see it displayed.</p>
+
+    <button onclick="setCookie()">Set Cookie</button>
+
+    <div id="cookieBox">
+        <strong>Cookie Value:</strong>
+        <p id="cookieValue">No cookie found yet.</p>
+    </div>
+
+    <script>
+        // --- Set a cookie ---
+        function setCookie() {
+            document.cookie = "username=Aarav; expires=Fri, 01 Jan 2032 12:00:00 UTC; path=/";
+            alert("Cookie has been set! Reload the page.");
+        }
+
+        // --- Get a cookie by name ---
+        function getCookie(name) {
+            const decoded = decodeURIComponent(document.cookie);
+            const cookies = decoded.split("; ");
+            for (let c of cookies) {
+                if (c.startsWith(name + "=")) {
+                    return c.split("=")[1];
+                }
+            }
+            return null;
+        }
+
+        // --- Display cookie on page load ---
+        window.onload = function() {
+            const user = getCookie("username");
+            if (user) {
+                document.getElementById("cookieValue").innerText = user;
+            }
+        };
+    </script>
+
+    <footer style="margin-top:40px;">
+        <hr />
+        <p>&copy; November 18, 2025 — Aarav Solanki</p>
+    </footer>
+
+</body>
+</html>
